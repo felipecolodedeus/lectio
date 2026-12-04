@@ -27,7 +27,7 @@
         parafrase: [
           "Refrão: Bendito aquele que está chegando em nome do Senhor!",
           "Agradeçam ao Senhor, porque ele é bom: o seu amor fiel dura para sempre! É melhor se abrigar no Senhor do que colocar a esperança em seres humanos; é melhor se abrigar no Senhor do que depender dos poderosos deste mundo.",
-          "Abram para mim as portas da justiça: quero entrar para agradecer ao Senhor. “Esta é a porta do Senhor: por ela passam os justos.” Eu te agradeço, Senhor, porque me ouviste e te tornaste a minha salvação.",
+          "Abram para mim as portas da justiça: quero entrar para agradecer ao Senhor. “Esta é a porta do Senhor: só os justos passam por ela.” Eu te agradeço, Senhor, porque me ouviste e te tornaste a minha salvação.",
           "“Senhor, dá-nos a salvação; Senhor, dá-nos prosperidade!” Bendito, em nome do Senhor, aquele que vai entrando no seu templo! Da casa do Senhor nós abençoamos vocês. O Senhor é Deus e que ele nos ilumine!"
         ],
         contexto: "O Salmo 118 (117 na numeração grega e latina) é um canto de ação de graças que acompanhava uma procissão até o Templo de Jerusalém: alguém que foi salvo por Deus chega às portas, pede para entrar e é recebido com bênçãos pelos sacerdotes. Fazia parte do “Hallel” (Salmos 113 a 118), conjunto de salmos de louvor cantados nas grandes festas judaicas, como a Páscoa.",
