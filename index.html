@@ -108,13 +108,33 @@ details>div{padding-bottom:14px}
 ol.q{padding-left:1.2rem}
 ol.q li{margin:.6rem 0}
 .saintquote{font-family:Fraunces,serif;font-size:1.15rem;font-style:italic;border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:14px 0 4px}
-table.mass{width:100%;border-collapse:collapse;font-size:.93rem}
-table.mass td{padding:8px 6px;vertical-align:top;border-top:1px solid var(--line)}
-table.mass td:first-child{width:46%;color:var(--muted)}
-table.mass tr.part td{border-top:0;padding-top:16px;font-family:Fraunces,serif;font-weight:600;color:var(--brand);font-size:1rem}
-table.mass tr.acl td{background:var(--lit-soft);border-radius:12px;padding:12px}
-.aclbox{display:grid;gap:8px;margin-top:4px}
-.who{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.who{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:2px}
+.roteiro{display:flex;flex-direction:column;gap:8px}
+.roteiro h3.part{font-size:1.1rem;color:var(--brand);margin:18px 0 2px;padding-top:12px;border-top:1px solid var(--line)}
+.roteiro h3.part:first-child{border-top:0;margin-top:4px;padding-top:0}
+.ln{margin:0;border-radius:12px;padding:10px 13px}
+.ln.c{background:var(--bg);border-left:3px solid var(--brand)}
+.ln.c.k .full{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.05rem}
+.ln.a{background:var(--tag-com);border-left:3px solid var(--gold);font-weight:600}
+.ln.a .who{color:var(--tag-com-ink)}
+.ln.r{font-size:.84rem;font-style:italic;color:var(--muted);padding:2px 4px}
+.ln .cue{display:none}
+.roteiro.so .ln.c .full{display:none}
+.roteiro.so .ln.c .cue{display:inline;color:var(--muted);font-size:.88rem}
+.roteiro.so .ln.c{padding:6px 12px}
+.roteiro.so .ln.r{display:none}
+.oebar{position:sticky;top:60px;z-index:3;background:var(--card);border:1px solid var(--brand);border-radius:14px;padding:8px 10px;margin:6px 0 2px;box-shadow:0 6px 14px -10px rgba(0,0,0,.35)}
+.oebar label{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--gold);margin:0 0 4px 2px}
+.oesel{display:flex;gap:6px;align-items:center}
+.oesel select{flex:1;min-width:0;font:600 .86rem Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 4px;cursor:pointer}
+.oenav{flex:none;width:36px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.oeinfo{font-size:.85rem;color:var(--muted);padding:4px 4px 6px}
+.oeinfo b{color:var(--ink)}
+.mf{display:flex;flex-direction:column;gap:8px;background:var(--lit-soft);border-radius:14px;padding:10px}
+.mf .seg{margin:0}
+.mfh{color:var(--ink)}
+.roteiro.so .mf .ln.c .full{display:inline}
+.roteiro.so .mf .ln.c .cue{display:none}
 .steps{counter-reset:s;list-style:none;padding:0}
 .steps li{counter-increment:s;position:relative;padding:0 0 14px 46px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--brand);color:var(--bg);display:grid;place-items:center;font-weight:600}
@@ -187,6 +207,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:20px 0 30px}
 
 <script>window.LECTIO_CONTENT = window.LECTIO_CONTENT || {};</script>
 <script src="conteudo/indice.js"></script>
+<script src="missa.js"></script>
 <script>
 (function(){
   "use strict";
@@ -409,69 +430,105 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:20px 0 30px}
       q.texto.map(function(p){return "<p>"+esc(p)+"</p>";}).join("")+'<p class="src">Fonte: '+esc(q.fonte)+'</p></article>';
   }
 
+  /* Guia da Missa em formato de roteiro: ["part",título] | ["c",celebrante] | ["a",assembleia] | ["r",rubrica] | ["__OE__"] */
   var MASS = [
-    ["Ritos iniciais"],
-    ["Em nome do Pai e do Filho e do Espírito Santo.","Amém."],
-    ["A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.","Bendito seja Deus, que nos reuniu no amor de Cristo."],
-    ["Ato penitencial (confissão) e “Senhor, tende piedade de nós”.","Senhor, tende piedade de nós. / Cristo, tende piedade de nós."],
-    ["Glória (aos domingos fora do Advento e da Quaresma, solenidades e festas).","Toda a assembleia canta ou reza o hino."],
-    ["Oremos… (Oração do dia) … por todos os séculos dos séculos.","Amém."],
-    ["Liturgia da Palavra"],
-    ["Ao fim da 1ª e da 2ª leitura: Palavra do Senhor.","Graças a Deus."],
-    ["Salmo: o salmista canta as estrofes.","A assembleia repete o refrão."],
-    ["Aclamação ao Evangelho.","Aleluia! (na Quaresma, outra aclamação)"],
-    ["O Senhor esteja convosco.","Ele está no meio de nós."],
-    ["Proclamação do Evangelho de Jesus Cristo segundo N.","Glória a vós, Senhor."],
-    ["Palavra da Salvação.","Glória a vós, Senhor."],
-    ["Homilia, Profissão de fé (Creio) e Oração dos fiéis.","Após cada prece, a resposta indicada (ex.: Senhor, escutai a nossa prece)."],
-    ["Liturgia Eucarística"],
-    ["Orai, irmãos e irmãs, para que o meu e o vosso sacrifício seja aceito por Deus Pai todo-poderoso.","Receba o Senhor por tuas mãos este sacrifício, para glória do seu nome, para nosso bem e de toda a sua santa Igreja."],
-    ["O Senhor esteja convosco.","Ele está no meio de nós."],
-    ["Corações ao alto.","O nosso coração está em Deus."],
-    ["Demos graças ao Senhor, nosso Deus.","É nosso dever e nossa salvação."],
-    ["Santo (após o Prefácio).","Santo, Santo, Santo, Senhor, Deus do universo…"],
-    ["__ACLAMACAO__"],
-    ["Por Cristo, com Cristo, em Cristo… por todos os séculos dos séculos.","Amém."],
-    ["Rito da Comunhão"],
-    ["Pai-Nosso e “Livrai-nos de todos os males, ó Pai…”.","Vosso é o reino, o poder e a glória para sempre!"],
-    ["A paz do Senhor esteja sempre convosco.","O amor de Cristo nos uniu."],
-    ["Cordeiro de Deus, que tirais o pecado do mundo…","…tende piedade de nós. / …dai-nos a paz."],
-    ["Felizes os convidados para a Ceia do Senhor. Eis o Cordeiro de Deus, que tira o pecado do mundo.","Senhor, eu não sou digno(a) de que entreis em minha morada, mas dizei uma palavra e serei salvo(a)."],
-    ["O Corpo de Cristo.","Amém."],
-    ["Ritos finais"],
-    ["O Senhor esteja convosco.","Ele está no meio de nós."],
-    ["Abençoe-vos Deus todo-poderoso, Pai e Filho ✠ e Espírito Santo.","Amém."],
-    ["Ide em paz, e o Senhor vos acompanhe.","Graças a Deus."]
+    ["part","Ritos iniciais"],
+    ["c","Em nome do Pai e do Filho e do Espírito Santo."],["a","Amém."],
+    ["c","A graça de nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco."],["a","Bendito seja Deus, que nos reuniu no amor de Cristo."],
+    ["r","Ato penitencial (confissão) e “Senhor, tende piedade de nós”."],
+    ["a","Senhor, tende piedade de nós. / Cristo, tende piedade de nós. / Senhor, tende piedade de nós."],
+    ["r","Glória (aos domingos fora do Advento e da Quaresma, nas solenidades e festas): toda a assembleia canta ou reza o hino."],
+    ["c","Oremos… (Oração do dia) … por todos os séculos dos séculos."],["a","Amém."],
+    ["part","Liturgia da Palavra"],
+    ["c","Ao fim da 1ª e da 2ª leitura: Palavra do Senhor."],["a","Graças a Deus."],
+    ["r","Salmo: o salmista canta as estrofes e a assembleia repete o refrão."],
+    ["a","Aclamação ao Evangelho: Aleluia! (na Quaresma, outra aclamação)"],
+    ["c","O Senhor esteja convosco."],["a","Ele está no meio de nós."],
+    ["c","Proclamação do Evangelho de Jesus Cristo segundo N."],["a","Glória a vós, Senhor."],
+    ["c","Palavra da Salvação."],["a","Glória a vós, Senhor."],
+    ["r","Homilia, Profissão de fé (Creio) e Oração dos fiéis. Após cada prece, a resposta indicada (ex.: Senhor, escutai a nossa prece)."],
+    ["part","Liturgia Eucarística"],
+    ["r","Preparação das oferendas: enquanto se canta, o pão e o vinho são levados ao altar."],
+    ["c","Bendito sejais, Senhor, Deus do universo, pelo pão que recebemos de vossa bondade, fruto da terra e do trabalho humano, que agora vos apresentamos, e para nós se vai tornar pão da vida."],["a","Bendito seja Deus para sempre!"],
+    ["c","Bendito sejais, Senhor, Deus do universo, pelo vinho que recebemos de vossa bondade, fruto da videira e do trabalho humano, que agora vos apresentamos, e para nós se vai tornar vinho da salvação."],["a","Bendito seja Deus para sempre!"],
+    ["c","Orai, irmãos e irmãs, para que o meu e o vosso sacrifício seja aceito por Deus Pai todo-poderoso."],["a","Receba o Senhor por tuas mãos este sacrifício, para glória do seu nome, para nosso bem e de toda a sua santa Igreja."],
+    ["c","Oração sobre as oferendas … Por Cristo, nosso Senhor."],["a","Amém."],
+    ["__OE__"],
+    ["part","Rito da Comunhão"],
+    ["c","Pai-Nosso e “Livrai-nos de todos os males, ó Pai…”."],["a","Vosso é o reino, o poder e a glória para sempre!"],
+    ["c","A paz do Senhor esteja sempre convosco."],["a","O amor de Cristo nos uniu."],
+    ["a","Cordeiro de Deus, que tirais o pecado do mundo, tende piedade de nós. (2x) / Cordeiro de Deus, que tirais o pecado do mundo, dai-nos a paz."],
+    ["c","Felizes os convidados para a Ceia do Senhor. Eis o Cordeiro de Deus, que tira o pecado do mundo."],["a","Senhor, eu não sou digno(a) de que entreis em minha morada, mas dizei uma palavra e serei salvo(a)."],
+    ["c","O Corpo de Cristo."],["a","Amém."],
+    ["part","Ritos finais"],
+    ["c","O Senhor esteja convosco."],["a","Ele está no meio de nós."],
+    ["c","Abençoe-vos Deus todo-poderoso, Pai e Filho ✠ e Espírito Santo."],["a","Amém."],
+    ["c","Ide em paz, e o Senhor vos acompanhe."],["a","Graças a Deus."]
   ];
 
   /* Aclamações memoriais — Missal Romano, 3ª edição típica (tradução CNBB). */
   var ACLAMACOES = [
-    {nome:"1ª fórmula", uso:"Orações Eucarísticas I, II, III e IV", sac:"Mistério da fé!", resp:"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"},
-    {nome:"2ª fórmula", uso:"Orações Eucarísticas I, II, III e IV", sac:"Mistério da fé e do amor!", resp:"Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!"},
-    {nome:"3ª fórmula", uso:"Orações Eucarísticas I, II, III e IV", sac:"Mistério da fé para a salvação do mundo!", resp:"Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição."},
-    {nome:"Oração Eucarística V", uso:"Própria da Oração Eucarística V", sac:"Tudo isto é mistério da fé!", resp:"Toda vez que comemos deste Pão, toda vez que bebemos deste Vinho, recordamos a paixão de Jesus Cristo e ficamos esperando sua vinda."}
+    {nome:"1ª fórmula", sac:"Mistério da fé!", resp:"Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!"},
+    {nome:"2ª fórmula", sac:"Mistério da fé e do amor!", resp:"Todas as vezes que comemos deste pão e bebemos deste cálice, anunciamos, Senhor, a vossa morte, enquanto esperamos a vossa vinda!"},
+    {nome:"3ª fórmula", sac:"Mistério da fé para a salvação do mundo!", resp:"Salvador do mundo, salvai-nos, vós que nos libertastes pela cruz e ressurreição."}
   ];
+  var ACL_OE5 = {sac:"Tudo isto é mistério da fé!", resp:"Toda vez que comemos deste Pão, toda vez que bebemos deste Vinho, recordamos a paixão de Jesus Cristo e ficamos esperando sua vinda."};
+  function MISSA(){ return window.LECTIO_MISSA || {oes:[]}; }
   function aclamacaoAtual(){ var v = parseInt(store("lectio-aclamacao-"+state.key),10); return (v>=0 && v<ACLAMACOES.length) ? v : 0; }
-  function aclamacaoRow(){
+  function oeAtual(){
+    var oes = MISSA().oes, id = store("lectio-oe-"+state.key) || store("lectio-oe-ultima") || "oe2";
+    for(var i=0;i<oes.length;i++) if(oes[i].id===id) return oes[i];
+    return oes[1] || oes[0];
+  }
+  function soRespostas(){ return store("lectio-so-respostas")==="1"; }
+
+  function linha(t, txt){
+    if(t==="part") return '<h3 class="part">'+esc(txt)+'</h3>';
+    if(t==="r") return '<p class="ln r">'+esc(txt)+'</p>';
+    if(t==="a") return '<div class="ln a"><span class="who">Assembleia</span>'+esc(txt)+'</div>';
+    var words = String(txt).split(" "), cue = words.length>9 ? "… "+words.slice(-7).join(" ") : txt;
+    return '<div class="ln c'+(t==="k"?" k":"")+'"><span class="who">'+(t==="k"?"Celebrante · consagração":"Celebrante")+'</span>'+
+      '<span class="full">'+esc(txt)+'</span><span class="cue">'+esc(cue)+'</span></div>';
+  }
+  function misterioHTML(oe){
+    if(oe.aclamacaoPropria){
+      return '<div class="mf"><span class="who mfh">Mistério da fé — aclamação própria desta oração</span>'+linha("c",ACL_OE5.sac)+linha("a",ACL_OE5.resp)+'</div>';
+    }
     var sel = aclamacaoAtual(), a = ACLAMACOES[sel];
-    return '<tr class="acl"><td colspan="2"><span class="who">Aclamação memorial — escolha a que o padre disse</span>'+
+    return '<div class="mf"><span class="who mfh">Mistério da fé — toque na fórmula que o padre disser</span>'+
       '<div class="seg" role="group" aria-label="Aclamação memorial">'+ACLAMACOES.map(function(x,i){
         return '<button data-acl="'+i+'" aria-pressed="'+(i===sel)+'">'+esc(x.nome)+'</button>';}).join("")+'</div>'+
-      '<div class="aclbox"><div><span class="who">Celebrante</span>'+esc(a.sac)+'</div>'+
-      '<div><span class="who" style="color:var(--gold)">Assembleia</span><b>'+esc(a.resp)+'</b></div>'+
-      '<p class="src" style="margin:.4rem 0 0">'+esc(a.uso)+'. Sua escolha fica salva para este dia.</p></div></td></tr>';
+      linha("c",a.sac)+linha("a",a.resp)+'</div>';
+  }
+  function oeHTML(){
+    var M = MISSA(), oe = oeAtual();
+    if(!oe) return '<p class="src">Não foi possível carregar as Orações Eucarísticas.</p>';
+    var opts = M.oes.map(function(o){ return '<option value="'+o.id+'"'+(o.id===oe.id?" selected":"")+'>'+esc(o.nome)+'</option>'; }).join("");
+    var h = '<div class="oebar"><label for="oeSel">Oração Eucarística</label>'+
+      '<div class="oesel"><button class="oenav" data-oenav="-1" aria-label="Oração anterior">‹</button>'+
+      '<select id="oeSel">'+opts+'</select>'+
+      '<button class="oenav" data-oenav="1" aria-label="Próxima oração">›</button></div></div>'+
+      '<div class="oeinfo"><b>'+esc(oe.nome)+'</b> · '+esc(oe.sub)+'<br>'+esc(oe.uso)+'</div>';
+    var L = [];
+    L.push(["r","Diálogo do Prefácio"]);
+    M.dialogo.forEach(function(x){ L.push(x); });
+    if(oe.prefacio){ L.push(["r","Prefácio. "+(oe.prefNota||"")]); L.push(["c",oe.prefacio]); }
+    else L.push(["r", oe.prefRubrica || M.prefRubricaPadrao]);
+    L.push(["r","Todos cantam ou dizem:"]); L.push(M.santo);
+    oe.corpo.forEach(function(x){ L.push(x); });
+    M.doxologia.forEach(function(x){ L.push(x); });
+    h += L.map(function(x){ return x[0]==="mf" ? misterioHTML(oe) : linha(x[0], x[1]); }).join("");
+    return '<div id="oeBox">'+h+'</div>';
   }
 
   function renderGuias(){
-    var rows = MASS.map(function(r){
-      if(r[0]==="__ACLAMACAO__") return aclamacaoRow();
-      return r.length===1 ?'<tr class="part"><td colspan="2">'+esc(r[0])+'</td></tr>'
-        : '<tr><td><span class="who">Celebrante</span>'+esc(r[0])+'</td><td><span class="who" style="color:var(--gold)">Assembleia</span><b>'+esc(r[1])+'</b></td></tr>';
-    }).join("");
+    var so = soRespostas();
+    var rows = MASS.map(function(r){ return r[0]==="__OE__" ? oeHTML() : linha(r[0], r[1]); }).join("");
     document.getElementById("v-guias").innerHTML =
     '<details open><summary>Na Missa — guia de respostas</summary><div>'+
-      '<p class="src">Principais diálogos da Missa conforme o Missal Romano (tradução da CNBB em uso no Brasil). Algumas partes têm mais de uma fórmula possível; siga a comunidade e o folheto da sua paróquia.</p>'+
-      '<table class="mass">'+rows+'</table></div></details>'+
+      '<p class="src">Diálogos da Missa conforme o Missal Romano em uso no Brasil (tradução da CNBB). Na Liturgia Eucarística, escolha na barra a Oração Eucarística que o padre está rezando. Pequenas diferenças de redação podem ocorrer: em caso de dúvida, siga o folheto da sua paróquia.</p>'+
+      '<div class="seg" role="group" aria-label="Modo de exibição"><button data-so="0" aria-pressed="'+(!so)+'">Texto completo</button><button data-so="1" aria-pressed="'+so+'">Só as respostas</button></div>'+
+      '<div class="roteiro'+(so?" so":"")+'">'+rows+'</div></div></details>'+
     '<details><summary>Lectio Divina passo a passo</summary><div>'+
       '<p>A Lectio Divina é a leitura orante da Bíblia. Bento XVI a descreve em quatro passos, que levam a um quinto: a ação.</p>'+
       '<ol class="steps">'+
@@ -540,11 +597,23 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:20px 0 30px}
     var b = e.target.closest("button[data-date]"); if(b) setDay(b.dataset.date);
   });
   document.querySelectorAll("nav.bottom button").forEach(function(b){ b.onclick = function(){ setView(b.dataset.view); }; });
-  document.getElementById("v-guias").addEventListener("click", function(e){
-    var b = e.target.closest("button[data-acl]"); if(!b) return;
-    store("lectio-aclamacao-"+state.key, b.dataset.acl);
-    var tr = document.querySelector("#v-guias tr.acl"); if(tr) tr.outerHTML = aclamacaoRow();
+  function rerenderOE(){
+    var box = document.getElementById("oeBox"); if(!box) return renderGuias();
+    var tmp = document.createElement("div"); tmp.innerHTML = oeHTML();
+    box.parentNode.replaceChild(tmp.firstChild, box);
+  }
+  function escolherOE(id){ store("lectio-oe-"+state.key, id); store("lectio-oe-ultima", id); rerenderOE(); }
+  var vg = document.getElementById("v-guias");
+  vg.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-acl]");
+    if(b){ store("lectio-aclamacao-"+state.key, b.dataset.acl); var mf = b.closest(".mf"); var tmp = document.createElement("div"); tmp.innerHTML = misterioHTML(oeAtual()); mf.parentNode.replaceChild(tmp.firstChild, mf); return; }
+    b = e.target.closest("button[data-oenav]");
+    if(b){ var oes = MISSA().oes, i = oes.indexOf(oeAtual()), n = (i + +b.dataset.oenav + oes.length) % oes.length; escolherOE(oes[n].id); return; }
+    b = e.target.closest("button[data-so]");
+    if(b){ store("lectio-so-respostas", b.dataset.so); var r = vg.querySelector(".roteiro"); r.classList.toggle("so", b.dataset.so==="1");
+      vg.querySelectorAll("button[data-so]").forEach(function(x){ x.setAttribute("aria-pressed", x===b); }); }
   });
+  vg.addEventListener("change", function(e){ if(e.target.id==="oeSel") escolherOE(e.target.value); });
   document.getElementById("v-estudo").addEventListener("click", function(e){
     var b = e.target.closest("button[data-cmp]"); if(!b) return;
     state.cmp[b.dataset.cmp] = b.dataset.mode; renderEstudo();
