@@ -71,7 +71,7 @@
           "Ele será grande e será chamado Filho do Altíssimo. O Senhor Deus vai dar a ele o trono de Davi, seu pai.",
           "Ele vai reinar para sempre sobre a descendência de Jacó, e o seu reino não vai ter fim”.",
           "Maria perguntou ao anjo: “Como isso vai acontecer, se eu não tenho relações com nenhum homem?”",
-          "O anjo respondeu: “O Espírito Santo virá sobre você, e o poder do Altíssimo vai cobrir você com a sua sombra. Por isso, o menino que vai nascer será chamado santo, Filho de Deus.",
+          "O anjo respondeu: “O Espírito Santo virá sobre você, e o poder do Altíssimo vai cobrir você com a sua sombra. Por isso, a criança que vai nascer será santa e vai ser chamada Filho de Deus.",
           "Também Isabel, sua parenta, ficou grávida de um filho na velhice. Ela, que era chamada de estéril, já está no sexto mês,",
           "porque para Deus nada é impossível”.",
           "Então Maria disse: “Aqui está a serva do Senhor. Que aconteça comigo conforme a sua palavra!” E o anjo foi embora."
@@ -88,7 +88,7 @@
     reflexao: {
       titulo: "A casa que Deus escolheu",
       paragrafos: [
-        "Queridos irmãos e irmãs, estamos no último domingo do Advento. As velas da coroa estão quase todas acesas, o Natal está batendo à porta, e a liturgia de hoje fala de uma palavra muito simples: casa. Davi quer construir uma casa para Deus. Deus responde que ele mesmo vai construir uma casa para Davi. E, no Evangelho, Deus escolhe como casa o coração e o corpo de uma jovem de Nazaré.",
+        "Queridos irmãos e irmãs, estamos no último domingo do Advento. As quatro velas da coroa já estão acesas, o Natal está batendo à porta, e a liturgia de hoje fala de uma palavra muito simples: casa. Davi quer construir uma casa para Deus. Deus responde que ele mesmo vai construir uma casa para Davi. E, no Evangelho, Deus escolhe como casa o coração e o corpo de uma jovem de Nazaré.",
         "Na primeira leitura, Davi está bem: tem palácio, tem paz, venceu os inimigos. E pensa: “Agora vou fazer algo grande para Deus”. É uma boa intenção, mas Deus o corrige com carinho: “Fui eu que te tirei de trás das ovelhas”. Antes de qualquer coisa que façamos por Deus, existe tudo aquilo que Deus já fez por nós. A fé não começa com o nosso esforço, começa com o dom dele. Às vezes queremos mostrar serviço a Deus e esquecemos de simplesmente deixar que ele aja.",
         "O salmo canta esse Deus fiel: “O meu amor está garantido para sempre”. Pode ser que a sua vida esteja longe de um palácio de cedro. Talvez haja brigas em casa, notas ruins, um coração machucado, dúvidas sobre o futuro. A promessa de Deus não é uma vida sem tempestades, mas um amor que não desiste de você. Ele é Pai, é rocha, é salvação, como reza o salmista.",
         "E então chegamos a Nazaré. Uma cidade pequena, sem fama. Uma moça jovem, talvez da idade de muitos de vocês, com planos de casamento e uma vida comum. É ali que Deus entra. O anjo diz: “Alegre-se, cheia de graça”. Maria se assusta e pergunta. Ela não finge que entende tudo. Mas, depois de ouvir, diz o “sim” mais corajoso da história: “Aqui está a serva do Senhor”. Deus não força a porta: ele bate e espera a resposta livre.",
